@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>期末复习计划</title>
+<style>
+:root {
+  --bg:#f8f9fa; --surface:#fff; --border:#e5e7eb; --text:#1f2937;
+  --text2:#6b7280; --accent:#3b82f6; --accent-light:#eff6ff;
+  --red:#ef4444; --green:#10b981; --yellow:#f59e0b; --purple:#8b5cf6;
+  --shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --shadow-md:0 4px 12px rgba(0,0,0,.08);
+  --radius:10px; --radius-sm:6px; --transition:0.2s ease;
+}
+.dark {
+  --bg:#0f172a; --surface:#1e293b; --border:#334155; --text:#e2e8f0;
+  --text2:#94a3b8; --accent:#60a5fa; --accent-light:#1e3a5f;
+  --shadow:0 1px 3px rgba(0,0,0,.3); --shadow-md:0 4px 12px rgba(0,0,0,.4);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
+  background:var(--bg);color:var(--text);min-height:100vh;transition:background var(--transition),color var(--transition);
+  line-height:1.6;
+}
+.app{max-width:860px;margin:0 auto;padding:16px 20px 40px;}
+
+/* header */
+.header{display:flex;align-items:center;justify-content:space-between;padding:8px 0 16px;}
+.header h1{font-size:22px;font-weight:700;letter-spacing:-.3px;}
+.header-actions{display:flex;gap:8px;align-items:center;}
+.theme-btn{
+  width:38px;height:38px;border-radius:50%;border:1px solid var(--border);
+  background:var(--surface);cursor:pointer;font-size:18px;
+  display:flex;align-items:center;justify-content:center;
+  transition:all var(--transition);box-shadow:var(--shadow);
+}
+.theme-btn:hover{transform:scale(1.05);box-shadow:var(--shadow-md);}
+
+/* tabs */
+.tabs{display:flex;gap:2px;background:var(--surface);border-radius:var(--radius);padding:4px;
+  border:1px solid var(--border);margin-bottom:18px;flex-wrap:wrap;overflow-x:auto;}
+.tab{
+  padding:8px 16px;border:none;background:transparent;color:var(--text2);cursor:pointer;
+  border-radius:var(--radius-sm);font-size:14px;font-weight:500;white-space:nowrap;
+  transition:all var(--transition);font-family:inherit;
+}
+.tab:hover{color:var(--text);background:var(--bg);}
+.tab.active{background:var(--accent);color:#fff;}
+
+/* panels */
+.panel{display:none;animation:fadeIn .25s ease;}
+.panel.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* cards */
+.card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:18px 20px;margin-bottom:14px;box-shadow:var(--shadow);transition:all var(--transition);
+}
+.card-header{font-size:15px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.card-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px;}
+
+/* form elements */
+input,select,button{font-family:inherit;font-size:14px;}
+input[type="text"],input[type="number"],input[type="date"],select{
+  padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);
+  background:var(--bg);color:var(--text);outline:none;transition:border var(--transition);
+}
+input:focus,select:focus{border-color:var(--accent);}
+.btn{
+  padding:8px 16px;border:1px solid var(--border);border-radius:var(--radius-sm);
+  background:var(--surface);color:var(--text);cursor:pointer;font-weight:500;
+  transition:all var(--transition);white-space:nowrap;
+}
+.btn:hover{background:var(--bg);}
+.btn-accent{background:var(--accent);color:#fff;border-color:var(--accent);}
+.btn-accent:hover{background:#2563eb;filter:brightness(1.1);}
+.btn-sm{padding:5px 10px;font-size:12px;border-radius:4px;}
+.btn-danger{color:var(--red);border-color:var(--red);}
+.btn-danger:hover{background:var(--red);color:#fff;}
+.btn-ghost{padding:4px 8px;background:transparent;border:none;color:var(--text2);cursor:pointer;font-size:18px;}
+.btn-ghost:hover{color:var(--text);}
+
+/* tags */
+.tag{
+  display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;
+  letter-spacing:.3px;white-space:nowrap;
+}
+
+/* progress bar */
+.progress-wrap{height:8px;background:var(--bg);border-radius:4px;overflow:hidden;flex:1;min-width:60px;}
+.progress-fill{height:100%;border-radius:4px;transition:width .4s ease;}
+
+/* checkbox */
+.cb{width:18px;height:18px;cursor:pointer;accent-color:var(--accent);flex-shrink:0;}
+
+/* ── Pomodoro ─────────────────── */
+.pomo-circle{
+  width:200px;height:200px;border-radius:50%;border:6px solid var(--border);
+  display:flex;align-items:center;justify-content:center;margin:0 auto 20px;
+  position:relative;transition:border-color var(--transition);
+}
+.pomo-circle.running{border-color:var(--accent);}
+.pomo-circle.break{border-color:var(--green);}
+.pomo-time{font-size:42px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:2px;}
+.pomo-label{font-size:13px;color:var(--text2);text-align:center;margin-top:-10px;margin-bottom:16px;}
+.pomo-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.pomo-count{text-align:center;font-size:15px;margin-top:14px;color:var(--text2);}
+
+/* ── SVG ring ─────────────────── */
+.ring-wrap{position:relative;width:140px;height:140px;margin:0 auto 10px;}
+.ring-wrap svg{transform:rotate(-90deg);}
+.ring-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:28px;font-weight:700;}
+
+/* ── Bar chart ────────────────── */
+.bar-chart{display:flex;align-items:flex-end;gap:8px;height:120px;padding:0 4px;}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;}
+.bar-fill{width:100%;background:var(--accent);border-radius:4px 4px 0 0;min-height:4px;transition:height .5s ease;}
+.bar-label{font-size:11px;color:var(--text2);}
+
+/* ── Flashcard ────────────────── */
+.flashcard{perspective:800px;width:100%;max-width:400px;height:220px;margin:0 auto 14px;cursor:pointer;}
+.flashcard-inner{
+  position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;
+}
+.flashcard.flipped .flashcard-inner{transform:rotateY(180deg);}
+.flashcard-front,.flashcard-back{
+  position:absolute;inset:0;backface-visibility:hidden;
+  border-radius:var(--radius);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  padding:24px;font-size:16px;text-align:center;line-height:1.7;
+  background:var(--surface);box-shadow:var(--shadow-md);
+}
+.flashcard-back{transform:rotateY(180deg);background:var(--accent-light);}
+.flashcard-front{border-top:3px solid var(--accent);}
+.flashcard-back{border-top:3px solid var(--purple);}
+
+/* ── Responsive ──────────────── */
+@media(max-width:600px){
+  .app{padding:10px 12px 30px;}
+  .header h1{font-size:18px;}
+  .tab{padding:6px 10px;font-size:12px;}
+  .card{padding:14px;}
+  .pomo-circle{width:150px;height:150px;border-width:4px;}
+  .pomo-time{font-size:32px;}
+  .flashcard{height:180px;}
+}
+
+/* completed task */
+.task-done{opacity:.55;}
+.task-done .task-name{text-decoration:line-through;}
+
+/* preset buttons */
+.preset-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;}
+.preset-btn{
+  padding:4px 10px;border-radius:12px;border:1px solid var(--border);font-size:12px;
+  background:var(--bg);color:var(--text2);cursor:pointer;transition:all var(--transition);
+}
+.preset-btn:hover{border-color:var(--accent);color:var(--accent);}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- header -->
+  <div class="header">
+    <h1>📚 期末复习计划</h1>
+    <div class="header-actions">
+      <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="切换深色模式">🌙</button>
+    </div>
+  </div>
+
+  <!-- tabs -->
+  <div class="tabs" id="tabNav">
+    <button class="tab active" data-tab="plan">📅 复习计划</button>
+    <button class="tab" data-tab="tasks">✅ 每日任务</button>
+    <button class="tab" data-tab="pomo">⏰ 番茄钟</button>
+    <button class="tab" data-tab="stats">📊 进度统计</button>
+    <button class="tab" data-tab="cards">🃏 闪卡背诵</button>
+  </div>
+
+  <!-- ═══ TAB 1: 复习计划 ═══ -->
+  <div class="panel active" id="panel-plan">
+    <div class="card">
+      <div class="card-header">⚙️ 全局设置</div>
+      <div class="card-row">
+        <label>开始日期</label><input type="date" id="startDate">
+        <label>结束日期</label><input type="date" id="endDate">
+        <span style="color:var(--text2);font-size:13px;">剩余 <b id="remainDays">0</b> 天</span>
+      </div>
+      <div class="card-row" style="align-items:flex-end;">
+        <input type="text" id="subjectInput" placeholder="输入科目名称" style="width:140px;">
+        <input type="color" id="subjectColor" value="#3b82f6" style="width:36px;height:36px;border:none;cursor:pointer;">
+        <button class="btn btn-accent btn-sm" onclick="addSubject()">+ 添加科目</button>
+      </div>
+      <div class="preset-row">
+        <span style="font-size:12px;color:var(--text2);">预设模板：</span>
+        <button class="preset-btn" onclick="loadPreset('college')">🎓 大学期末</button>
+        <button class="preset-btn" onclick="loadPreset('postgrad')">📖 考研复习</button>
+        <button class="preset-btn" onclick="loadPreset('civil')">🏛 考公备考</button>
+      </div>
+      <div id="subjectList" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;"></div>
+    </div>
+    <div class="card">
+      <div class="card-header">📅 周复习计划</div>
+      <div id="planTable" style="overflow-x:auto;font-size:13px;"></div>
+    </div>
+  </div>
+
+  <!-- ═══ TAB 2: 每日任务 ═══ -->
+  <div class="panel" id="panel-tasks">
+    <div class="card">
+      <div class="card-header" style="justify-content:space-between;">
+        <span>📋 <span id="todayLabel"></span></span>
+        <span style="color:var(--accent);font-size:14px;">距考试还有 <b id="countdown">0</b> 天</span>
+      </div>
+      <div class="card-row">
+        <input type="text" id="taskInput" placeholder="新任务…" style="flex:1;min-width:120px;">
+        <select id="taskSubject"></select>
+        <input type="number" id="taskDuration" placeholder="分钟" style="width:70px;" min="5" step="5" value="30">
+        <button class="btn btn-accent btn-sm" onclick="addTask()">+ 添加</button>
+      </div>
+      <div id="taskList"></div>
+    </div>
+  </div>
+
+  <!-- ═══ TAB 3: 番茄钟 ═══ -->
+  <div class="panel" id="panel-pomo">
+    <div class="card" style="text-align:center;">
+      <div class="pomo-circle" id="pomoCircle">
+        <span class="pomo-time" id="pomoTime">25:00</span>
+      </div>
+      <div class="pomo-label" id="pomoLabel">🎯 专注时间</div>
+      <div class="pomo-actions">
+        <button class="btn btn-accent" id="pomoStart" onclick="pomoStart()">▶ 开始</button>
+        <button class="btn" onclick="pomoPause()">⏸ 暂停</button>
+        <button class="btn" onclick="pomoReset()">↺ 重置</button>
+      </div>
+      <div style="margin-top:14px;display:flex;gap:10px;justify-content:center;align-items:center;">
+        <label style="font-size:13px;">专注 <input type="number" id="focusMin" value="25" min="1" max="60" style="width:50px;text-align:center;"> 分钟</label>
+        <label style="font-size:13px;">休息 <input type="number" id="breakMin" value="5" min="1" max="30" style="width:50px;text-align:center;"> 分钟</label>
+      </div>
+      <div class="pomo-count">今日已完成 <b id="pomoToday">0</b> 个 🍅</div>
+    </div>
+  </div>
+
+  <!-- ═══ TAB 4: 进度统计 ═══ -->
+  <div class="panel" id="panel-stats">
+    <div class="card">
+      <div class="card-header">📊 整体进度</div>
+      <div class="ring-wrap"><svg id="ringSvg" width="140" height="140" viewBox="0 0 140 140"></svg><div class="ring-text" id="ringPct">0%</div></div>
+      <div style="text-align:center;color:var(--text2);font-size:13px;">总任务 <b id="statTotal">0</b> · 已完成 <b id="statDone">0</b> · 完成率 <b id="statRate">0%</b></div>
+    </div>
+    <div class="card">
+      <div class="card-header">📈 各科进度</div><div id="subjProgress"></div>
+    </div>
+    <div class="card">
+      <div class="card-header">🍅 近7天番茄数</div>
+      <div class="bar-chart" id="barChart"></div>
+    </div>
+  </div>
+
+  <!-- ═══ TAB 5: 闪卡背诵 ═══ -->
+  <div class="panel" id="panel-cards">
+    <div class="card" style="text-align:center;">
+      <div class="flashcard" id="flashcard" onclick="flipCard()">
+        <div class="flashcard-inner">
+          <div class="flashcard-front" id="cardFront">点击翻开卡片</div>
+          <div class="flashcard-back" id="cardBack"></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;margin-bottom:10px;">
+        <button class="btn btn-accent" onclick="cardRemember()">✅ 记得</button>
+        <button class="btn btn-danger" onclick="cardForget()">❌ 忘了</button>
+      </div>
+      <div style="color:var(--text2);font-size:13px;">剩余 <b id="cardRemain">0</b> 张 · 点击卡片翻转查看答案</div>
+    </div>
+    <div class="card">
+      <div class="card-header">➕ 添加闪卡</div>
+      <div class="card-row">
+        <input type="text" id="cardFrontInput" placeholder="正面（问题/概念）" style="flex:1;">
+        <input type="text" id="cardBackInput" placeholder="背面（答案）" style="flex:1;">
+        <button class="btn btn-accent btn-sm" onclick="addFlashcard()">添加</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">📋 所有卡牌</div>
+      <div id="cardList" style="font-size:13px;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════
+// DATA LAYER
+// ═══════════════════════════════════════
+var LS=window.localStorage;
+function load(k,d){try{var v=LS.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function save(k,v){try{LS.setItem(k,JSON.stringify(v));}catch(e){}}
+
+var settings=load('reviewSettings',{
+  startDate:'',endDate:'',
+  subjects:[
+    {name:'高等数学',color:'#3b82f6'},{name:'大学英语',color:'#10b981'},
+    {name:'线性代数',color:'#8b5cf6'},{name:'专业课',color:'#f59e0b'}
+  ]
+});
+var tasks=load('dailyTasks',[]);
+var pomoData=load('pomoData',{}); // { 'YYYY-MM-DD': count }
+var flashcards=load('flashcards',[
+  {id:1,front:'什么是极限的定义？',back:'当自变量无限接近某个值时，函数值无限接近某个常数，该常数即为极限。ε-δ 语言可精确描述。'},
+  {id:2,front:'什么是矩阵的秩？',back:'矩阵中最大线性无关的行（或列）向量的个数，等于其行阶梯形中非零行的数目。'},
+  {id:3,front:'英语虚拟语气的用法',back:'表示与事实相反或不可能实现的假设。与现在相反用过去式(were)，与过去相反用 had done，与将来相反用 should/were to do。'},
+  {id:4,front:'什么是死锁的四个必要条件？',back:'互斥条件、请求与保持条件、不可剥夺条件、循环等待条件。破坏任一条件可预防死锁。'}
+]);
+var planData=load('planData',{}); // { 'subject|date': 'content' }
+
+// ═══════════════════════════════════════
+// THEME
+// ═══════════════════════════════════════
+var darkMode=load('darkMode',false);
+function applyTheme(){
+  document.documentElement.classList.toggle('dark',darkMode);
+  document.getElementById('themeBtn').textContent=darkMode?'☀️':'🌙';
+}
+function toggleTheme(){darkMode=!darkMode;save('darkMode',darkMode);applyTheme();}
+applyTheme();
+
+// ═══════════════════════════════════════
+// TAB SWITCHING
+// ═══════════════════════════════════════
+document.getElementById('tabNav').addEventListener('click',function(e){
+  if(!e.target.classList.contains('tab'))return;
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active');});
+  e.target.classList.add('active');
+  var tid=e.target.dataset.tab;
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active');});
+  document.getElementById('panel-'+tid).classList.add('active');
+  if(tid==='stats') renderStats();
+  if(tid==='plan') renderPlan();
+  if(tid==='tasks') renderTasks();
+  if(tid==='cards') renderCardUI();
+});
+function switchTab(id){
+  document.querySelector('.tab[data-tab="'+id+'"]').click();
+}
+
+// ═══════════════════════════════════════
+// SETTINGS
+// ═══════════════════════════════════════
+var startDateEl=document.getElementById('startDate');
+var endDateEl=document.getElementById('endDate');
+var remainDaysEl=document.getElementById('remainDays');
+
+startDateEl.value=settings.startDate;
+endDateEl.value=settings.endDate;
+updateRemainDays();
+renderSubjects();
+
+startDateEl.addEventListener('change',function(){settings.startDate=this.value;saveSettings();updateRemainDays();renderPlan();});
+endDateEl.addEventListener('change',function(){settings.endDate=this.value;saveSettings();updateRemainDays();renderPlan();});
+
+function saveSettings(){save('reviewSettings',settings);renderSubjects();renderPlan();renderTasks();}
+function updateRemainDays(){
+  if(!settings.endDate)return;
+  var diff=Math.ceil((new Date(settings.endDate)-new Date())/(1000*60*60*24));
+  remainDaysEl.textContent=Math.max(0,diff);
+}
+
+function addSubject(){
+  var input=document.getElementById('subjectInput');
+  var color=document.getElementById('subjectColor');
+  var name=input.value.trim();
+  if(!name)return;
+  if(settings.subjects.some(function(s){return s.name===name;})){alert('科目已存在');return;}
+  settings.subjects.push({name:name,color:color.value});
+  input.value='';saveSettings();
+}
+
+function removeSubject(idx){settings.subjects.splice(idx,1);saveSettings();}
+
+function loadPreset(type){
+  var presets={
+    college:[{name:'高等数学',color:'#3b82f6'},{name:'大学英语',color:'#10b981'},{name:'线性代数',color:'#8b5cf6'},{name:'概率论',color:'#f59e0b'},{name:'专业课',color:'#ef4444'}],
+    postgrad:[{name:'政治',color:'#ef4444'},{name:'英语',color:'#10b981'},{name:'数学',color:'#3b82f6'},{name:'专业课',color:'#8b5cf6'}],
+    civil:[{name:'行测',color:'#3b82f6'},{name:'申论',color:'#f59e0b'},{name:'常识判断',color:'#10b981'},{name:'数量关系',color:'#8b5cf6'}]
+  };
+  settings.subjects=presets[type]||presets.college;
+  saveSettings();
+}
+
+function renderSubjects(){
+  var el=document.getElementById('subjectList');
+  el.innerHTML=settings.subjects.map(function(s,i){
+    return '<span class="tag" style="background:'+s.color+'18;color:'+s.color+';border:1px solid '+s.color+'40;">'+s.name+' <button class="btn-ghost" onclick="removeSubject('+i+')" style="font-size:13px;">×</button></span>';
+  }).join('');
+}
+
+// ═══════════════════════════════════════
+// TAB 1: REVIEW PLAN
+// ═══════════════════════════════════════
+function getWeekRange(){
+  if(!settings.startDate||!settings.endDate) return [];
+  var start=new Date(settings.startDate),end=new Date(settings.endDate);
+  var weeks=[],cur=new Date(start);
+  // Align to Monday
+  var day=cur.getDay();var offset=day===0?-6:1-day;
+  cur.setDate(cur.getDate()+offset);
+  while(cur<=end){
+    var weekEnd=new Date(cur);weekEnd.setDate(weekEnd.getDate()+6);
+    if(weekEnd>end)weekEnd=new Date(end);
+    weeks.push({start:fmtDate(cur),end:fmtDate(weekEnd),label:fmtDate(cur)+' ~ '+fmtDate(weekEnd)});
+    cur.setDate(cur.getDate()+7);
+  }
+  return weeks;
+}
+function fmtDate(d){var m=d.getMonth()+1,day=d.getDate();return m+'/'+day;}
+
+function renderPlan(){
+  var weeks=getWeekRange();
+  if(weeks.length===0||settings.subjects.length===0){
+    document.getElementById('planTable').innerHTML='<p style="color:var(--text2);">请先设置起止日期并添加科目</p>';return;
+  }
+  var h='<table style="width:100%;border-collapse:collapse;font-size:12px;"><thead><tr><th style="text-align:left;padding:4px;min-width:70px;">科目</th>';
+  weeks.forEach(function(w){h+='<th style="padding:4px;text-align:center;min-width:80px;">'+w.label+'</th>';});
+  h+='<th style="padding:4px;text-align:center;">进度</th></tr></thead><tbody>';
+
+  settings.subjects.forEach(function(subj){
+    h+='<tr><td style="padding:6px 4px;"><span class="tag" style="background:'+subj.color+'18;color:'+subj.color+';">'+subj.name+'</span></td>';
+    var totalCells=weeks.length,filledCells=0;
+    weeks.forEach(function(w){
+      var key=subj.name+'|'+w.start;
+      var val=(planData[key]||'').substring(0,30);
+      if(val)filledCells++;
+      h+='<td style="padding:2px;position:relative;"><div style="display:flex;align-items:center;gap:2px;"><input value="'+escHtml(val)+'" placeholder="…" style="flex:1;font-size:11px;padding:3px 4px;min-width:0;" onchange="updatePlan(\''+escHtml(subj.name)+'\',\''+w.start+'\',this.value)">'+(val?'<button class="btn-ghost" onclick="deletePlanEntry(\''+escHtml(subj.name)+'\',\''+w.start+'\')" title="清空此条目" style="font-size:12px;color:var(--red);flex-shrink:0;">×</button>':'')+'</div></td>';
+    });
+    var pct=totalCells>0?Math.round(filledCells/totalCells*100):0;
+    h+='<td style="text-align:center;"><div class="progress-wrap" style="width:60px;display:inline-block;"><div class="progress-fill" style="width:'+pct+'%;background:'+subj.color+';"></div></div><span style="font-size:10px;color:var(--text2);">'+pct+'%</span></td>';
+    h+='</tr>';
+  });
+  h+='</tbody></table>';
+  document.getElementById('planTable').innerHTML=h;
+}
+function updatePlan(subj,weekStart,val){
+  var key=subj+'|'+weekStart;
+  if(val.trim())planData[key]=val;else delete planData[key];
+  save('planData',planData);
+  renderPlan(); // 实时更新进度条
+}
+function deletePlanEntry(subj,weekStart){
+  if(!confirm('确定清空「'+subj+'」在此周的复习计划条目吗？'))return;
+  var key=subj+'|'+weekStart;
+  delete planData[key];
+  save('planData',planData);
+  renderPlan();renderStats();
+}
+function escHtml(s){return s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+// ═══════════════════════════════════════
+// TAB 2: DAILY TASKS
+// ═══════════════════════════════════════
+function todayStr(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+
+function renderTasks(){
+  var today=todayStr();
+  document.getElementById('todayLabel').textContent=today+'（'+['日','一','二','三','四','五','六'][new Date().getDay()]+'）';
+  var diff=settings.endDate?Math.ceil((new Date(settings.endDate)-new Date())/(1000*60*60*24)):0;
+  document.getElementById('countdown').textContent=Math.max(0,diff);
+
+  // Task subject selector
+  var sel=document.getElementById('taskSubject');
+  sel.innerHTML=settings.subjects.map(function(s){return '<option value="'+s.name+'">'+s.name+'</option>';}).join('');
+
+  var todayTasks=tasks.filter(function(t){return t.date===today;});
+  var activeTasks=todayTasks.filter(function(t){return !t.done;});
+  var doneTasks=todayTasks.filter(function(t){return t.done;});
+
+  var el=document.getElementById('taskList');
+  var h='';
+  activeTasks.forEach(function(t){
+    var subj=settings.subjects.filter(function(s){return s.name===t.subject;})[0];
+    var color=subj?subj.color:'#888';
+    h+='<div class="card-row" style="padding:6px 0;border-bottom:1px solid var(--border);">'+
+      '<input type="checkbox" class="cb" onchange="toggleTask(\''+t.id+'\')">'+
+      '<span class="task-name" style="flex:1;">'+escHtml(t.name)+'</span>'+
+      '<span class="tag" style="background:'+color+'18;color:'+color+';">'+escHtml(t.subject)+'</span>'+
+      '<span style="font-size:12px;color:var(--text2);">⏱ '+t.duration+'min</span>'+
+      '<button class="btn-ghost" onclick="deleteTask(\''+t.id+'\')" style="font-size:14px;">🗑</button>'+
+      '</div>';
+  });
+  if(doneTasks.length>0){
+    h+='<details style="margin-top:8px;"><summary style="cursor:pointer;color:var(--text2);font-size:13px;">已完成 ('+doneTasks.length+')</summary>';
+    doneTasks.forEach(function(t){
+      h+='<div class="card-row task-done" style="padding:4px 0;">'+
+        '<input type="checkbox" class="cb" checked onchange="toggleTask(\''+t.id+'\')">'+
+        '<span class="task-name">'+escHtml(t.name)+'</span>'+
+        '<span class="tag">'+escHtml(t.subject)+'</span></div>';
+    });
+    h+='</details>';
+  }
+  if(activeTasks.length===0&&doneTasks.length===0)h='<p style="color:var(--text2);text-align:center;padding:20px;">今天还没有任务，添加一个吧 ✨</p>';
+  el.innerHTML=h;
+}
+
+function addTask(){
+  var name=document.getElementById('taskInput').value.trim();
+  var subject=document.getElementById('taskSubject').value;
+  var duration=parseInt(document.getElementById('taskDuration').value)||30;
+  if(!name)return;
+  tasks.push({id:'t'+Date.now(),name:name,subject:subject,duration:duration,done:false,date:todayStr()});
+  document.getElementById('taskInput').value='';
+  save('dailyTasks',tasks);renderTasks();renderStats();
+}
+
+function toggleTask(id){
+  var t=tasks.filter(function(x){return x.id===id;})[0];if(!t)return;
+  t.done=!t.done;save('dailyTasks',tasks);renderTasks();renderStats();
+}
+
+function deleteTask(id){
+  if(!confirm('确定删除此任务吗？此操作不可恢复。'))return;
+  tasks=tasks.filter(function(x){return x.id!==id;});
+  save('dailyTasks',tasks);renderTasks();renderStats();
+}
+
+// ═══════════════════════════════════════
+// TAB 3: POMODORO
+// ═══════════════════════════════════════
+var pomoState={timer:null,seconds:25*60,total:25*60,isBreak:false,running:false,todayCount:0};
+var pomoTodayEl=document.getElementById('pomoToday');
+var pomoTimeEl=document.getElementById('pomoTime');
+var pomoLabelEl=document.getElementById('pomoLabel');
+var pomoCircleEl=document.getElementById('pomoCircle');
+var pomoStartEl=document.getElementById('pomoStart');
+var focusMinEl=document.getElementById('focusMin');
+var breakMinEl=document.getElementById('breakMin');
+
+function loadPomoToday(){
+  var today=todayStr();
+  pomoState.todayCount=pomoData[today]||0;
+  pomoTodayEl.textContent=pomoState.todayCount;
+}
+loadPomoToday();
+
+function pomoStart(){
+  if(pomoState.running)return;
+  if(!pomoState.timer){
+    var fm=parseInt(focusMinEl.value)||25;
+    pomoState.seconds=fm*60; pomoState.total=fm*60;
+    pomoState.isBreak=false;
+  }
+  pomoState.running=true; pomoStartEl.textContent='⏸ 运行中';
+  pomoCircleEl.classList.add('running'); pomoCircleEl.classList.remove('break');
+  pomoLabelEl.textContent='🎯 专注时间';
+  updatePomoDisplay();
+  pomoState.timer=setInterval(pomoTick,1000);
+}
+
+function pomoTick(){
+  if(pomoState.seconds<=0){
+    sfxPomoDone();
+    if(!pomoState.isBreak){
+      // Focus done → break
+      pomoState.todayCount++;
+      var today=todayStr();pomoData[today]=pomoState.todayCount;
+      save('pomoData',pomoData);pomoTodayEl.textContent=pomoState.todayCount;
+      var bm=parseInt(breakMinEl.value)||5;
+      pomoState.seconds=bm*60;pomoState.total=bm*60;
+      pomoState.isBreak=true;
+      pomoCircleEl.classList.remove('running');pomoCircleEl.classList.add('break');
+      pomoLabelEl.textContent='☕ 休息时间';
+    } else {
+      // Break done → focus
+      var fm=parseInt(focusMinEl.value)||25;
+      pomoState.seconds=fm*60;pomoState.total=fm*60;
+      pomoState.isBreak=false;
+      pomoCircleEl.classList.add('running');pomoCircleEl.classList.remove('break');
+      pomoLabelEl.textContent='🎯 专注时间';
+    }
+  } else {
+    pomoState.seconds--;
+  }
+  updatePomoDisplay();
+}
+
+function updatePomoDisplay(){
+  var m=Math.floor(pomoState.seconds/60),s=pomoState.seconds%60;
+  pomoTimeEl.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+
+function pomoPause(){
+  pomoState.running=false;clearInterval(pomoState.timer);pomoState.timer=null;
+  pomoStartEl.textContent='▶ 开始';pomoCircleEl.classList.remove('running','break');
+  pomoLabelEl.textContent='⏸ 已暂停';
+}
+
+function pomoReset(){
+  pomoPause();
+  var fm=parseInt(focusMinEl.value)||25;
+  pomoState.seconds=fm*60;pomoState.total=fm*60;pomoState.isBreak=false;
+  pomoLabelEl.textContent='🎯 专注时间';updatePomoDisplay();
+}
+
+// Web Audio chime
+function sfxPomoDone(){
+  try{
+    var ctx=new(window.AudioContext||window.webkitAudioContext)();
+    [523,659,784].forEach(function(f,i){
+      var o=ctx.createOscillator(),g=ctx.createGain();
+      o.type='sine';o.frequency.value=f;
+      g.gain.setValueAtTime(.15,ctx.currentTime+i*.18);
+      g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+i*.18+.4);
+      o.connect(g);g.connect(ctx.destination);
+      o.start(ctx.currentTime+i*.18);o.stop(ctx.currentTime+i*.18+.4);
+    });
+  }catch(e){}
+}
+
+// ═══════════════════════════════════════
+// TAB 4: STATS
+// ═══════════════════════════════════════
+function renderStats(){
+  var total=tasks.length,done=tasks.filter(function(t){return t.done;}).length;
+  var rate=total>0?Math.round(done/total*100):0;
+  document.getElementById('statTotal').textContent=total;
+  document.getElementById('statDone').textContent=done;
+  document.getElementById('statRate').textContent=rate+'%';
+
+  // SVG ring
+  var circ=2*Math.PI*54;
+  var offset=circ-(rate/100)*circ;
+  document.getElementById('ringSvg').innerHTML='<circle cx="70" cy="70" r="54" fill="none" stroke="var(--border)" stroke-width="8"/>'+
+    '<circle cx="70" cy="70" r="54" fill="none" stroke="var(--accent)" stroke-width="8" stroke-dasharray="'+circ+'" stroke-dashoffset="'+offset+'" stroke-linecap="round"/>';
+  document.getElementById('ringPct').textContent=rate+'%';
+
+  // Per-subject progress
+  var subjEl=document.getElementById('subjProgress');
+  subjEl.innerHTML=settings.subjects.map(function(s){
+    var subjTasks=tasks.filter(function(t){return t.subject===s.name;});
+    var subjDone=subjTasks.filter(function(t){return t.done;}).length;
+    var subjRate=subjTasks.length>0?Math.round(subjDone/subjTasks.length*100):0;
+    var remEst=settings.endDate?Math.ceil((new Date(settings.endDate)-new Date())/(1000*60*60*24)):0;
+    return '<div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px;"><span>'+escHtml(s.name)+'</span><span style="color:var(--text2);">'+subjRate+'% · 剩余约 '+Math.max(0,remEst)+' 天</span></div><div class="progress-wrap"><div class="progress-fill" style="width:'+subjRate+'%;background:'+s.color+';"></div></div></div>';
+  }).join('');
+
+  // Bar chart: last 7 days pomodoro
+  var barEl=document.getElementById('barChart');
+  var bars='';
+  for(var i=6;i>=0;i--){
+    var d=new Date();d.setDate(d.getDate()-i);
+    var key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    var cnt=pomoData[key]||0;
+    var maxH=Math.max(1,Math.min(100,cnt*20));
+    bars+='<div class="bar-col"><div class="bar-fill" style="height:'+maxH+'px;"></div><span class="bar-label">'+(d.getMonth()+1)+'/'+d.getDate()+'</span><span style="font-size:10px;color:var(--text2);">'+cnt+'</span></div>';
+  }
+  barEl.innerHTML=bars;
+}
+
+// ═══════════════════════════════════════
+// TAB 5: FLASHCARDS
+// ═══════════════════════════════════════
+var cardQueue=[],cardIdx=-1,cardFlipped=false;
+
+function buildCardQueue(){
+  cardQueue=flashcards.filter(function(c){return !c.learned;});
+  if(cardQueue.length===0){cardQueue=flashcards.slice();flashcards.forEach(function(c){c.learned=false;});}
+  // Shuffle
+  for(var i=cardQueue.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=cardQueue[i];cardQueue[i]=cardQueue[j];cardQueue[j]=tmp;}
+  cardIdx=0;
+}
+
+function renderCardUI(){
+  if(cardQueue.length===0||cardIdx>=cardQueue.length)buildCardQueue();
+  var card=cardQueue[cardIdx];
+  if(!card){document.getElementById('cardFront').textContent='暂无卡牌';document.getElementById('cardBack').textContent='';document.getElementById('cardRemain').textContent='0';return;}
+  document.getElementById('cardFront').textContent=card.front;
+  document.getElementById('cardBack').textContent=card.back;
+  var fc=document.getElementById('flashcard');
+  fc.classList.remove('flipped');cardFlipped=false;
+  document.getElementById('cardRemain').textContent=cardQueue.length-cardIdx;
+  renderCardList();
+}
+
+function flipCard(){
+  cardFlipped=!cardFlipped;
+  document.getElementById('flashcard').classList.toggle('flipped',cardFlipped);
+}
+
+function cardRemember(){
+  if(cardIdx<0||cardIdx>=cardQueue.length)return;
+  cardQueue[cardIdx].learned=true;
+  cardIdx++;
+  if(cardIdx>=cardQueue.length)buildCardQueue();
+  renderCardUI();
+}
+
+function cardForget(){
+  if(cardIdx<0||cardIdx>=cardQueue.length)return;
+  // Move to end of queue to review again
+  var card=cardQueue.splice(cardIdx,1)[0];
+  cardQueue.push(card);
+  renderCardUI();
+}
+
+function addFlashcard(){
+  var front=document.getElementById('cardFrontInput').value.trim();
+  var back=document.getElementById('cardBackInput').value.trim();
+  if(!front||!back)return;
+  flashcards.push({id:Date.now(),front:front,back:back,learned:false});
+  document.getElementById('cardFrontInput').value='';
+  document.getElementById('cardBackInput').value='';
+  save('flashcards',flashcards);
+  buildCardQueue();renderCardUI();
+}
+
+function renderCardList(){
+  document.getElementById('cardList').innerHTML=flashcards.map(function(c,i){
+    return '<div style="padding:6px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;"><span style="font-size:13px;">'+escHtml(c.front.substring(0,40))+'</span><button class="btn btn-sm btn-danger" onclick="deleteCard('+i+')">删除</button></div>';
+  }).join('');
+}
+
+function deleteCard(i){
+  if(!confirm('确定永久删除此卡牌吗？'))return;
+  flashcards.splice(i,1);save('flashcards',flashcards);
+  buildCardQueue();renderCardUI();
+}
+
+// ═══════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════
+buildCardQueue();
+renderPlan();
+renderTasks();
+renderCardUI();
+loadPomoToday();
+</script>
+</body>
+</html>
